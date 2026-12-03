@@ -1,0 +1,28 @@
+# Arquivos fiscais e dados sensíveis (NUNCA versionar)
+*.xml
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Binários e pacotes (publicados via GitHub Releases)
+*.exe
+*.zip
+*.dll
+*.pdb
+
+# Python / IDE / Sistema
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+*.log
