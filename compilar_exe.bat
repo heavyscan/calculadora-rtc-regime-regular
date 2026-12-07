@@ -1,7 +1,11 @@
 @echo off
 cd /d "%~dp0"
-echo Compactando base oficial calculadora-pro.db...
-python -c "import gzip, shutil; shutil.copyfileobj(open(r'src\data\calculadora-pro.db','rb'), gzip.open(r'app_csharp\calculadora-pro.db.gz','wb',9))"
+if exist "src\data\calculadora-pro.db" (
+    echo Compactando base oficial calculadora-pro.db...
+    python -c "import gzip, shutil; shutil.copyfileobj(open(r'src\data\calculadora-pro.db','rb'), gzip.open(r'app_csharp\calculadora-pro.db.gz','wb',9))"
+) else (
+    echo Usando base oficial compactada existente em app_csharp\calculadora-pro.db.gz...
+)
 echo Compilando CalculadoraRTC.exe nativo (Windows x64 sem instalacao)...
 "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ ^
     /out:"CalculadoraRTC.exe" ^
